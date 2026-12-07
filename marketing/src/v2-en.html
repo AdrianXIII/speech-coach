@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- v2 "Master your field. Master the room." — use-case led: law/business/politics students & professionals.
+     Every case, concept and feature shown exists in the app (lib/cases, lib/caseStudyContent.ts, lib/tutorEngine.ts). -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1a30}
+  body{font-family:"DejaVu Sans",sans-serif;color:#f4ede0}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 35%,#1b3156 0%,#0b1a30 72%)}
+  .scene{position:absolute;inset:0;opacity:0}
+  .serif{font-family:"DejaVu Serif",serif}
+  .h{position:absolute;left:80px;right:80px;text-align:center;font-weight:700;line-height:1.15}
+  .brass{color:#d9b45a}.muted{color:#9fb0c9}.coral{color:#ff7a55}
+  /* use-case cards */
+  .uc{position:absolute;left:90px;right:90px;padding:38px 44px;border-radius:36px;opacity:0;
+    background:rgba(244,237,224,.06);border:3px solid rgba(217,180,90,.45)}
+  .uc .who{font-size:30px;letter-spacing:4px;text-transform:uppercase;color:#d9b45a;font-weight:700;margin-bottom:14px}
+  .uc .what{font-family:"DejaVu Serif",serif;font-size:52px;font-weight:700;line-height:1.22}
+  .uc .tag{display:inline-block;margin-top:18px;font-size:28px;color:#9fb0c9}
+  /* phone */
+  .phone{position:absolute;left:250px;top:560px;width:580px;height:1060px;border-radius:64px;
+    background:#faf9f6;border:12px solid #22385e;box-shadow:0 30px 120px rgba(201,165,79,.25);overflow:hidden}
+  .scr{position:absolute;inset:0;padding:44px 16px 20px;zoom:1.62;color:#1a2333}
+  .top{font-size:14px;letter-spacing:3px;color:#8a6a24;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  .tt{font-family:"DejaVu Serif",serif;font-size:25px;font-weight:700;color:#10233f;margin-bottom:14px}
+  .card{background:#fff;border:2px solid #d7dce2;border-radius:18px;padding:14px 16px;margin-bottom:10px}
+  .lbl{font-size:12px;letter-spacing:2px;color:#5b6478;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+  .li{display:flex;align-items:center;gap:10px;font-size:17px;padding:7px 0;border-bottom:1px solid #f1eee7}
+  .li:last-child{border-bottom:none}
+  .ck{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;color:#fff;background:#d7dce2}
+  .pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700}
+  .wave{display:flex;align-items:center;justify-content:center;gap:5px;height:90px;margin-top:8px}
+  .wave i{display:block;width:6px;border-radius:3px;background:#10233f}
+  .mic{width:96px;height:96px;border-radius:50%;margin:8px auto 0;
+    background:linear-gradient(135deg,#ff6b4a,#ffb648);display:flex;align-items:center;justify-content:center}
+  .chip{display:inline-block;margin:11px 8px;padding:20px 32px;border-radius:999px;background:rgba(244,237,224,.07);
+    border:3px solid rgba(217,180,90,.55);font-size:40px;font-weight:700;color:#f4ede0;opacity:0}
+  .cta{display:inline-block;padding:34px 70px;border-radius:999px;background:linear-gradient(90deg,#c9a54f,#e8c873);color:#10233f;font-size:52px;font-weight:700}
+</style></head>
+<body><div id="stage">
+
+  <!-- S1 hook -->
+  <div class="scene" id="s1">
+    <div class="h serif" id="s1a" style="top:600px;font-size:84px">You know<br>the material.</div>
+    <div class="h serif" id="s1b" style="top:900px;font-size:80px">But can you<br><span class="brass">say it</span> under pressure?</div>
+  </div>
+
+  <!-- S2 use cases -->
+  <div class="scene" id="s2">
+    <div class="h" id="s2h" style="top:330px;font-size:56px">Built for <span class="brass">Business,<br>Law &amp; Politics</span></div>
+    <div class="uc" id="u1" style="top:570px"><div class="who">⚖️ Law student</div>
+      <div class="what">Argue a force majeure claim in front of a judge.</div><div class="tag">Contract Law · 16 areas of law</div></div>
+    <div class="uc" id="u2" style="top:930px"><div class="who">💼 Business</div>
+      <div class="what">Pitch the board: diversify or double down?</div><div class="tag">Strategy · Finance · Operations</div></div>
+    <div class="uc" id="u3" style="top:1290px"><div class="who">🏛️ Politics</div>
+      <div class="what">Brief the press after a chemical plant explosion.</div><div class="tag">Crisis response · Negotiation</div></div>
+  </div>
+
+  <!-- S3 how it works (AI tutor) -->
+  <div class="scene" id="s3">
+    <div class="h" id="cap" style="top:320px;font-size:58px;height:200px"></div>
+    <div class="h muted" id="step" style="top:250px;font-size:30px;letter-spacing:4px"></div>
+    <div class="phone">
+      <!-- 1 learn -->
+      <div class="scr" id="p1">
+        <div class="top">AI Tutor · Law</div>
+        <div class="tt">Contract Law</div>
+        <div class="card"><div class="lbl">Fundamentals</div>
+          <div class="li"><span class="ck" id="c1">✓</span>Force majeure &amp; impossibility</div>
+          <div class="li"><span class="ck" id="c2">✓</span>Foreseeability</div>
+          <div class="li"><span class="ck" id="c3">✓</span>Mitigation of damages</div>
+          <div class="li"><span class="ck" id="c4">✓</span>Contra proferentem</div>
+          <div class="li"><span class="ck" id="c5">✓</span>Causation</div>
+        </div>
+        <div class="card" style="background:#fffaf0;border-color:#c9a54f"><div class="lbl" style="color:#8a6a24">Strong answers…</div>
+          <div style="font-size:15px;line-height:1.5">engage with the clause's actual wording — not general fairness arguments.</div></div>
+      </div>
+      <!-- 2 argue -->
+      <div class="scr" id="p2">
+        <div class="top">Case challenge</div>
+        <div class="tt">The Force Majeure Claim</div>
+        <div class="card"><div style="font-size:15px;line-height:1.5;color:#1a2333">A power-grid failure shut your client's plant for nine days. The buyer sues for breach. <b>Present the argument for why the clause excuses the delay.</b></div></div>
+        <div class="wave" id="wave"></div>
+        <div style="text-align:center;font-size:28px;font-weight:700;color:#10233f" id="timer">0:00</div>
+        <div class="mic" id="mic"><svg width="44" height="62" viewBox="0 0 80 110"><rect x="20" y="0" width="40" height="66" rx="20" fill="#fff"/><path d="M6 52a34 34 0 0 0 68 0" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><line x1="40" y1="88" x2="40" y2="106" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg></div>
+      </div>
+      <!-- 3 feedback -->
+      <div class="scr" id="p3">
+        <div class="top">Tutor feedback</div>
+        <div class="tt">How you argued</div>
+        <div class="card"><div class="lbl">Knowledge</div>
+          <div class="li" id="k1"><span class="ck" style="background:#2f6b4f">✓</span>Foreseeability</div>
+          <div class="li" id="k2"><span class="ck" style="background:#2f6b4f">✓</span>Mitigation of damages</div>
+          <div class="li" id="k3"><span class="ck" style="background:#a5352e">!</span>Missed: contra proferentem</div>
+        </div>
+        <div class="card" id="k4"><div class="lbl">Language</div>
+          <div style="font-size:15px;line-height:1.45">Precise terminology. Say <b>“the clause excuses performance”</b> — not “it should be okay”.</div></div>
+        <div class="card" id="k5"><div class="lbl">Delivery</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill" style="background:#e3f0e8;color:#2f6b4f">Pace 148 wpm</span><span class="pill" style="background:#f7e3e1;color:#a5352e">Fillers: 4</span><span class="pill" style="background:#e3f0e8;color:#2f6b4f">Clear structure</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 delivery skills -->
+  <div class="scene" id="s4">
+    <div class="h serif" id="s4a" style="top:400px;font-size:72px">Then master<br><span class="brass">the delivery</span></div>
+    <div style="position:absolute;left:40px;right:40px;top:750px;text-align:center" id="chips">
+      <span class="chip">💼 30-second executive summary</span>
+      <span class="chip">🧱 PREP structure</span>
+      <span class="chip">🎙️ Filler words &amp; pace</span>
+      <span class="chip">✨ Elite phrasing</span>
+      <span class="chip">🗣️ Pronunciation</span>
+      <span class="chip">📰 Live news cases</span>
+      <span class="chip">🌍 5 languages</span>
+    </div>
+  </div>
+
+  <!-- S5 CTA -->
+  <div class="scene" id="s5">
+    <img id="logo" src="icon.png" style="position:absolute;left:370px;top:380px;width:340px;height:340px;border-radius:78px;box-shadow:0 20px 80px rgba(201,165,79,.35)">
+    <div class="h serif" style="top:790px;font-size:100px">MasterSpeak</div>
+    <div class="h serif" id="tag" style="top:950px;font-size:58px;line-height:1.3">Master your field.<br><span class="brass">Master the room.</span></div>
+    <div class="h" id="ctaw" style="top:1220px"><span class="cta">Try it free for 2 weeks</span></div>
+    <div class="h" id="tap" style="top:1410px;font-size:40px">Download on the App Store <span class="brass">↓</span></div>
+  </div>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function vis(t,a,b,f=.35){return Math.min(p(t,a,a+f),1-p(t,b-f,b))}
+function show(id,o,dy=0,sc=1){const e=$(id);e.style.opacity=o;e.style.transform=`translateY(${dy}px) scale(${sc})`}
+function rise(id,t,a,d=40){const x=eo(p(t,a,a+.4));show(id,x,(1-x)*d)}
+function pop(id,t,a){const x=p(t,a,a+.35);show(id,x,(1-eo(x))*24,.8+.2*back(x))}
+
+const wave=$('wave');for(let i=0;i<24;i++){wave.appendChild(document.createElement('i'))}
+const caps=['Learn the <span class="brass">fundamentals</span>','Argue a real case —<br><span class="brass">out loud</span>','Get graded on <span class="brass">what</span><br>you said — and <span class="brass">how</span>'];
+const steps=['STEP 1','STEP 2','STEP 3'];
+
+window.DURATION=34;
+window.render=function(t){
+  // S1 0–4.2
+  show('s1',vis(t,0,4.2,.2));
+  rise('s1a',t,0); rise('s1b',t,1.4);
+  // S2 4.2–12.4  use cases
+  show('s2',vis(t,4.2,12.4));
+  rise('s2h',t,4.3);
+  [['u1',5.2],['u2',7.2],['u3',9.2]].forEach(([id,a])=>{const x=eo(p(t,a,a+.45));
+    const e=$(id);e.style.opacity=x;e.style.transform=`translateX(${(1-x)*(id==='u2'?-120:120)}px)`;
+    e.style.borderColor=(t>=a&&t<a+2)?'#e8c873':'rgba(217,180,90,.35)';e.style.background=(t>=a&&t<a+2)?'rgba(217,180,90,.12)':'rgba(244,237,224,.05)'});
+  // S3 12.4–25 phone
+  show('s3',vis(t,12.4,25));
+  const ph=[[12.4,16.6],[16.6,20.8],[20.8,25]];
+  ph.forEach(([a,bb],i)=>{
+    const inn=i===0?1:eo(p(t,a,a+.35)), out=i===2?0:eo(p(t,bb,bb+.35));
+    const e=$('p'+(i+1)); e.style.opacity=Math.min(inn,1-out);
+    e.style.transform=`translateX(${(1-inn)*560-out*560}px)`;
+  });
+  const ci=t<16.6?0:t<20.8?1:2; const capEl=$('cap');
+  if(capEl.dataset.i!=ci){capEl.innerHTML=caps[ci];$('step').textContent=steps[ci];capEl.dataset.i=ci}
+  const ca=p(t,ph[ci][0],ph[ci][0]+.35); capEl.style.opacity=eo(ca); capEl.style.transform=`translateY(${(1-eo(ca))*30}px)`;
+  $('step').style.opacity=eo(ca);
+  // learn: ticks
+  [1,2,3,4,5].forEach(i=>{const on=t>13.2+i*.4;const e=$('c'+i);e.style.background=on?'#2f6b4f':'#d7dce2';e.style.transform=`scale(${on?1+.25*(1-p(t,13.2+i*.4,13.5+i*.4)):1})`});
+  // argue: waveform + timer
+  [...wave.children].forEach((b,i)=>{b.style.height=(10+72*Math.abs(Math.sin(t*5.1+i*.7)*Math.sin(t*1.9+i*.33)))+'px'});
+  const sec=Math.floor(cl(t-16.8,0,4)*18); $('timer').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+  $('mic').style.boxShadow=`0 0 0 ${8+8*Math.abs(Math.sin(t*3.5))}px rgba(255,107,74,.18)`;
+  // feedback
+  pop('k1',t,21.3);pop('k2',t,21.7);pop('k3',t,22.1);pop('k4',t,22.8);pop('k5',t,23.4);
+  // S4 25–29.6
+  show('s4',vis(t,25,29.6));
+  rise('s4a',t,25.1);
+  [...$('chips').children].forEach((c,i)=>{const x=p(t,25.7+i*.3,26+i*.3);c.style.opacity=x;c.style.transform=`scale(${.6+.4*back(x)})`});
+  // S5 29.6–34
+  show('s5',p(t,29.6,30));
+  const lg=p(t,29.7,30.2); show('logo',lg,0,.7+.3*back(lg));
+  rise('tag',t,30.3);
+  const cw=p(t,31,31.4); show('ctaw',cw,(1-eo(cw))*40,1+.04*Math.sin(Math.max(0,t-31.4)*6));
+  const tp=p(t,31.7,32.1); show('tap',tp,(1-eo(tp))*20+Math.sin(Math.max(0,t-32.1)*5)*6);
+};
+render(0);
+</script>
+</body></html>
