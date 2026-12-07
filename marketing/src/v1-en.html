@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1a30}
+  body{font-family:"DejaVu Sans",sans-serif;color:#f4ede0}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 35%,#1b3156 0%,#0b1a30 72%)}
+  .scene{position:absolute;inset:0;opacity:0}
+  .serif{font-family:"DejaVu Serif",serif}
+  .h{position:absolute;left:90px;right:90px;text-align:center;font-weight:700;line-height:1.15}
+  .brass{color:#d9b45a}.muted{color:#9fb0c9}.coral{color:#ff7a55}.good{color:#5fc28f}
+  .bubble{position:absolute;padding:18px 34px;border-radius:40px;background:rgba(255,107,74,.16);
+    border:3px solid #ff6b4a;color:#ffb39e;font-size:48px;font-weight:700;opacity:0}
+  /* phone with the app's light "Chancery" look */
+  .phone{position:absolute;left:250px;top:560px;width:580px;height:1060px;border-radius:64px;
+    background:#faf9f6;border:12px solid #22385e;box-shadow:0 30px 120px rgba(201,165,79,.25);overflow:hidden}
+  .scr{position:absolute;inset:0;padding:50px 20px 24px;zoom:1.4;color:#1a2333}
+  .top{font-size:19px;letter-spacing:3px;color:#8a6a24;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  .tt{font-family:"DejaVu Serif",serif;font-size:30px;font-weight:700;color:#10233f;margin-bottom:20px}
+  .card{background:#fff;border:2px solid #d7dce2;border-radius:20px;padding:18px 20px;margin-bottom:14px}
+  .lbl{font-size:16px;letter-spacing:2px;color:#5b6478;text-transform:uppercase;margin-bottom:6px}
+  .big{font-size:40px;font-weight:700;color:#10233f}
+  .row{display:flex;align-items:center;justify-content:space-between}
+  .pill{display:inline-block;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:700}
+  .bar{height:12px;border-radius:6px;background:#f1eee7;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;border-radius:6px}
+  .mic{width:150px;height:150px;border-radius:50%;margin:22px auto 0;
+    background:linear-gradient(135deg,#ff6b4a,#ffb648);display:flex;align-items:center;justify-content:center}
+  .wave{display:flex;align-items:center;justify-content:center;gap:6px;height:130px;margin-top:22px}
+  .wave i{display:block;width:8px;border-radius:5px;background:#10233f}
+  .syl{display:inline-block;padding:8px 10px;margin:0 2px;border-radius:12px;background:#f1eee7;font-size:25px;font-weight:700;color:#5b6478}
+  .chip{display:inline-block;margin:12px 10px;padding:22px 36px;border-radius:999px;background:rgba(244,237,224,.07);
+    border:3px solid rgba(217,180,90,.55);font-size:44px;font-weight:700;color:#f4ede0;opacity:0}
+  .cta{display:inline-block;padding:34px 70px;border-radius:999px;background:linear-gradient(90deg,#c9a54f,#e8c873);color:#10233f;font-size:52px;font-weight:700}
+</style></head>
+<body><div id="stage">
+
+  <!-- S1 hook -->
+  <div class="scene" id="s1">
+    <div class="h" id="s1a" style="top:640px;font-size:82px">You said <span class="coral">“um”</span></div>
+    <div class="h" id="s1n" style="top:780px;font-size:260px;color:#ff7a55">0</div>
+    <div class="h" id="s1b" style="top:1080px;font-size:72px">times in <span class="brass">60 seconds.</span></div>
+    <div class="bubble" id="b1" style="left:110px;top:400px">um…</div>
+    <div class="bubble" id="b2" style="left:720px;top:480px">like</div>
+    <div class="bubble" id="b3" style="left:150px;top:1330px">uh…</div>
+    <div class="bubble" id="b4" style="left:610px;top:1420px">so, basically</div>
+    <div class="bubble" id="b5" style="left:640px;top:345px">you know</div>
+  </div>
+
+  <!-- S2 problem -->
+  <div class="scene" id="s2">
+    <div class="h serif" id="s2a" style="top:620px;font-size:76px">Everyone hears it.</div>
+    <div class="h serif" id="s2b" style="top:800px;font-size:76px">Except <span class="brass">you.</span></div>
+    <div class="h" id="s2c" style="top:1080px;font-size:50px;font-weight:400;line-height:1.35" class="muted"><span class="muted">Until now.</span></div>
+  </div>
+
+  <!-- S3 app demo -->
+  <div class="scene" id="s3">
+    <div class="h" id="cap" style="top:330px;font-size:60px;height:200px"></div>
+    <div class="phone">
+      <!-- record -->
+      <div class="scr" id="p1">
+        <div class="top">Record &amp; Analyze</div>
+        <div class="tt">Pitch your idea</div>
+        <div class="card"><div class="lbl">Prompt</div><div style="font-size:21px;line-height:1.45">Explain last quarter's results to your team in one minute.</div></div>
+        <div class="wave" id="wave"></div>
+        <div style="text-align:center;font-size:44px;font-weight:700;color:#10233f;margin-top:16px" id="timer">0:00</div>
+        <div class="mic" id="mic"><svg width="80" height="110" viewBox="0 0 80 110"><rect x="20" y="0" width="40" height="66" rx="20" fill="#fff"/><path d="M6 52a34 34 0 0 0 68 0" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><line x1="40" y1="88" x2="40" y2="106" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg></div>
+      </div>
+      <!-- results -->
+      <div class="scr" id="p2">
+        <div class="top">Your results</div>
+        <div class="tt">Feedback in seconds</div>
+        <div class="card" style="display:flex;align-items:center;gap:22px">
+          <svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="54" stroke="#f1eee7" stroke-width="14" fill="none"/>
+            <circle id="ring" cx="65" cy="65" r="54" stroke="url(#rg)" stroke-width="14" fill="none" stroke-linecap="round" transform="rotate(-90 65 65)"/>
+            <defs><linearGradient id="rg"><stop offset="0" stop-color="#ff6b4a"/><stop offset="1" stop-color="#ffb648"/></linearGradient></defs>
+            <text id="score" x="65" y="78" text-anchor="middle" font-size="40" font-weight="700" fill="#10233f">0</text></svg>
+          <div><div class="lbl">Overall score</div><div style="font-size:22px;color:#5b6478">Clear message.<br>Trim the fillers.</div></div>
+        </div>
+        <div class="card"><div class="row"><div><div class="lbl">Pace</div><div class="big">162 <span style="font-size:22px;color:#5b6478">wpm</span></div></div><span class="pill" style="background:#e3f0e8;color:#2f6b4f">Good</span></div></div>
+        <div class="card" style="border-color:#ff6b4a"><div class="row"><div><div class="lbl">Filler words</div><div class="big" style="color:#a5352e">14</div></div><span class="pill" style="background:#f7e3e1;color:#a5352e">Work on it</span></div>
+          <div style="font-size:20px;margin-top:10px;color:#5b6478">um ×9 · like ×3 · so ×2</div>
+          <div class="bar"><i id="fb" style="background:linear-gradient(90deg,#ff6b4a,#ffb648)"></i></div></div>
+      </div>
+      <!-- ideal version -->
+      <div class="scr" id="p3">
+        <div class="top">Ideal version</div>
+        <div class="tt">Say it better</div>
+        <div class="card"><div class="lbl">You said</div>
+          <div style="font-size:23px;line-height:1.5;color:#5b6478"><span style="background:#f7e3e1;color:#a5352e">Um</span>, <span style="background:#f7e3e1;color:#a5352e">so basically</span>, we kind of, <span style="background:#f7e3e1;color:#a5352e">like</span>, hit our numbers this quarter…</div></div>
+        <div style="text-align:center;font-size:40px;color:#c9a54f;margin:4px 0 10px">↓</div>
+        <div class="card" id="ideal" style="border-color:#c9a54f;background:#fffaf0"><div class="lbl" style="color:#8a6a24">Stronger</div>
+          <div style="font-size:25px;line-height:1.5;font-weight:700;color:#10233f">“We beat our target by 12% this quarter. Here's what drove it.”</div></div>
+      </div>
+      <!-- pronunciation -->
+      <div class="scr" id="p4">
+        <div class="top">Pronunciation</div>
+        <div class="tt">Nail the stress</div>
+        <div class="card" style="text-align:center;padding:30px 10px">
+          <div class="lbl">Word</div>
+          <div style="font-size:36px;font-weight:700;color:#10233f;margin:8px 0 22px">photographer</div>
+          <div style="white-space:nowrap"><span class="syl" id="y1">pho</span><span class="syl" id="y2">TOG</span><span class="syl" id="y3">ra</span><span class="syl" id="y4">pher</span></div>
+        </div>
+        <div class="card" id="pr1"><div class="row"><div style="font-size:22px">Attempt 1</div><span class="pill" style="background:#f7e3e1;color:#a5352e">PHO-to-gra-pher ✗</span></div></div>
+        <div class="card" id="pr2"><div class="row"><div style="font-size:22px">Attempt 2</div><span class="pill" style="background:#e3f0e8;color:#2f6b4f">pho-TOG-ra-pher ✓</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 features -->
+  <div class="scene" id="s4">
+    <div class="h serif" id="s4a" style="top:430px;font-size:76px">Your AI <span class="brass">speaking coach</span></div>
+    <div style="position:absolute;left:60px;right:60px;top:720px;text-align:center" id="chips">
+      <span class="chip">🎙️ Speech analysis</span>
+      <span class="chip">🗣️ Pronunciation</span>
+      <span class="chip">💼 Executive communication</span>
+      <span class="chip">🎓 AI tutor</span>
+      <span class="chip">⚡ Improv</span>
+      <span class="chip">🌍 5 languages</span>
+    </div>
+  </div>
+
+  <!-- S5 CTA -->
+  <div class="scene" id="s5">
+    <img id="logo" src="icon.png" style="position:absolute;left:350px;top:400px;width:380px;height:380px;border-radius:86px;box-shadow:0 20px 80px rgba(201,165,79,.35)">
+    <div class="h serif" style="top:860px;font-size:100px">MasterSpeak</div>
+    <div class="h" style="top:1010px;font-size:54px;line-height:1.35">Speak with <span class="brass">confidence.</span></div>
+    <div class="h" id="ctaw" style="top:1200px"><span class="cta">Try it free for 2 weeks</span></div>
+    <div class="h" id="tap" style="top:1390px;font-size:40px">Download on the App Store <span class="brass">↓</span></div>
+  </div>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function vis(t,a,b,f=.35){return Math.min(p(t,a,a+f),1-p(t,b-f,b))}
+function show(id,o,dy=0,sc=1){const e=$(id);e.style.opacity=o;e.style.transform=`translateY(${dy}px) scale(${sc})`}
+function pop(id,t,a){const x=p(t,a,a+.35);show(id,x,(1-eo(x))*30,.7+.3*back(x))}
+
+// waveform bars
+const wave=$('wave');for(let i=0;i<26;i++){const b=document.createElement('i');wave.appendChild(b)}
+const ring=$('ring'),RL=2*Math.PI*54;ring.style.strokeDasharray=RL;
+const caps=['Record yourself<br><span class="brass">speaking</span>','Get feedback<br>in <span class="brass">seconds</span>','See how to<br><span class="brass">say it better</span>','Fix <span class="brass">pronunciation</span><br>&amp; word stress'];
+
+window.DURATION=26;
+window.render=function(t){
+  // S1 0–4
+  show('s1',vis(t,0,4,.2));
+  show('s1a',eo(p(t,0,.4)),(1-eo(p(t,0,.4)))*40);
+  const n=Math.round(14*eo(p(t,.4,2.2))); $('s1n').textContent=n;
+  const nn=p(t,.4,.7); show('s1n',nn,0,(.8+.2*back(nn))*(1+.06*Math.sin(t*9)*(t>2.2?0:1)));
+  show('s1b',eo(p(t,2.2,2.6)),(1-eo(p(t,2.2,2.6)))*30);
+  [[1,.5],[2,.8],[3,1.1],[4,1.4],[5,1.7]].forEach(([i,a])=>{const x=p(t,a,a+.3);
+    const e=$('b'+i);e.style.opacity=x*(1-p(t,3.5,3.9));e.style.transform=`scale(${.5+.5*back(x)}) translateY(${Math.sin(t*2+i)*10}px)`});
+  // S2 4–7.4
+  show('s2',vis(t,4,7.4));
+  show('s2a',eo(p(t,4.1,4.5)),(1-eo(p(t,4.1,4.5)))*40);
+  show('s2b',eo(p(t,4.9,5.3)),(1-eo(p(t,4.9,5.3)))*40);
+  show('s2c',eo(p(t,5.9,6.3)),(1-eo(p(t,5.9,6.3)))*20);
+  // S3 7.4–18.6 (4 phone screens)
+  show('s3',vis(t,7.4,18.6));
+  const ph=[[7.4,10.2],[10.2,13],[13,15.8],[15.8,18.6]];
+  ph.forEach(([a,bb],i)=>{
+    const inn=i===0?1:eo(p(t,a,a+.35)), out=i===3?0:eo(p(t,bb,bb+.35));
+    const e=$('p'+(i+1)); e.style.opacity=Math.min(inn,1-out);
+    e.style.transform=`translateX(${(1-inn)*560-out*560}px)`;
+  });
+  const ci=t<10.2?0:t<13?1:t<15.8?2:3; const capEl=$('cap');
+  if(capEl.dataset.i!=ci){capEl.innerHTML=caps[ci];capEl.dataset.i=ci}
+  const ca=p(t,ph[ci][0],ph[ci][0]+.35); capEl.style.opacity=eo(ca); capEl.style.transform=`translateY(${(1-eo(ca))*30}px)`;
+  // record screen: live waveform + timer + pulsing mic
+  [...wave.children].forEach((b,i)=>{const h=18+120*Math.abs(Math.sin(t*5.3+i*.7)*Math.sin(t*2.1+i*.31));b.style.height=h+'px'});
+  const sec=Math.floor(cl(t-7.6,0,3)*14); $('timer').textContent='0:'+String(sec).padStart(2,'0');
+  $('mic').style.transform=`scale(${1+.05*Math.sin(t*7)})`;$('mic').style.boxShadow=`0 0 0 ${12+10*Math.abs(Math.sin(t*3.5))}px rgba(255,107,74,.18)`;
+  // results: score ring + filler bar
+  const s=eo(p(t,10.5,11.8)); ring.style.strokeDashoffset=RL*(1-.78*s); $('score').textContent=Math.round(78*s);
+  $('fb').style.width=(eo(p(t,11.4,12.3))*70)+'%';
+  // ideal version
+  const iv=p(t,13.9,14.3); show('ideal',iv,(1-eo(iv))*30,.9+.1*back(iv));
+  // pronunciation: syllables light up, attempts appear
+  ['y1','y2','y3','y4'].forEach((y,i)=>{const on=t>16.3+i*.25; const e=$(y);
+    const stress=i===1; e.style.background=on?(stress?'linear-gradient(135deg,#ff6b4a,#ffb648)':'#10233f'):'#f1eee7';
+    e.style.color=on?'#fff':'#5b6478'; e.style.transform=`scale(${on&&stress?1.18:1})`});
+  pop('pr1',t,17.0); pop('pr2',t,17.6);
+  // S4 18.6–22
+  show('s4',vis(t,18.6,22));
+  show('s4a',eo(p(t,18.7,19.1)),(1-eo(p(t,18.7,19.1)))*40);
+  [...$('chips').children].forEach((c,i)=>{const x=p(t,19.2+i*.28,19.5+i*.28);c.style.opacity=x;c.style.transform=`scale(${.6+.4*back(x)})`});
+  // S5 22–26
+  show('s5',p(t,22,22.4));
+  const lg=p(t,22.1,22.6); show('logo',lg,0,.7+.3*back(lg));
+  const cw=p(t,22.9,23.3); const pulse=1+.04*Math.sin(Math.max(0,t-23.3)*6);
+  show('ctaw',cw,(1-eo(cw))*40,pulse);
+  const tp=p(t,23.6,24); show('tap',tp,(1-eo(tp))*20+Math.sin(Math.max(0,t-24)*5)*6);
+};
+render(0);
+</script>
+</body></html>

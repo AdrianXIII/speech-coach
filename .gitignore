@@ -43,3 +43,6 @@ next-env.d.ts
 
 # App Store Connect API keys — never commit
 *.p8
+
+# Rendered marketing videos (rebuild with marketing/src/build.sh)
+marketing/*.mp4
