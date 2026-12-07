@@ -142,7 +142,7 @@ const wave=$('wave');for(let i=0;i<24;i++){wave.appendChild(document.createEleme
 const caps=['Learn the <span class="brass">fundamentals</span>','Argue a real case —<br><span class="brass">out loud</span>','Get graded on <span class="brass">what</span><br>you said — and <span class="brass">how</span>'];
 const steps=['STEP 1','STEP 2','STEP 3'];
 
-window.DURATION=34;
+window.DURATION=36.5;
 window.render=function(t){
   // S1 0–4.2
   show('s1',vis(t,0,4.2,.2));
@@ -150,9 +150,9 @@ window.render=function(t){
   // S2 4.2–12.4  use cases
   show('s2',vis(t,4.2,12.4));
   rise('s2h',t,4.3);
-  [['u1',5.2],['u2',7.2],['u3',9.2]].forEach(([id,a])=>{const x=eo(p(t,a,a+.45));
+  [['u1',5.2,9.3,10.4],['u2',6.4,10.4,11.5],['u3',7.6,11.5,12.4]].forEach(([id,a,h0,h1])=>{const x=eo(p(t,a,a+.45));
     const e=$(id);e.style.opacity=x;e.style.transform=`translateX(${(1-x)*(id==='u2'?-120:120)}px)`;
-    e.style.borderColor=(t>=a&&t<a+2)?'#e8c873':'rgba(217,180,90,.35)';e.style.background=(t>=a&&t<a+2)?'rgba(217,180,90,.12)':'rgba(244,237,224,.05)'});
+    const hl=t>=h0&&t<h1;e.style.borderColor=hl?'#e8c873':'rgba(217,180,90,.35)';e.style.background=hl?'rgba(217,180,90,.14)':'rgba(244,237,224,.05)';e.style.transform+=` scale(${hl?1.04:1})`});
   // S3 12.4–25 phone
   show('s3',vis(t,12.4,25));
   const ph=[[12.4,16.6],[16.6,20.8],[20.8,25]];
